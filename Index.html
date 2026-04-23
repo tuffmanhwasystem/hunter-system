@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hunter System</title>
+
+<link rel="manifest" href="manifest.json">
+
+<style>
+body{
+  background:#05000a;
+  color:white;
+  font-family:monospace;
+  text-align:center;
+}
+
+button{
+  padding:15px;
+  margin:10px;
+  width:90%;
+  border:1px solid gold;
+  background:black;
+  color:gold;
+}
+
+.panel{
+  padding:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Hunter System</h1>
+
+<div id="app">
+
+<button onclick="start()">START</button>
+
+</div>
+
+<script>
+
+let state = {
+  xp:0,
+  coins:0
+};
+
+function start(){
+  document.getElementById("app").innerHTML = `
+  <button onclick="openWorkout()">DO PUSH-UP</button>
+  `;
+}
+
+function openWorkout(){
+  document.getElementById("app").innerHTML = `
+  <div class="panel">
+    <h2>Push-Up</h2>
+    <p>Chest / Triceps</p>
+
+    <p>Sets: 3</p>
+    <p>Reps: 10</p>
+
+    <p>Keep body straight and lower chest to floor.</p>
+
+    <iframe width="100%" height="200"
+    src="https://www.youtube.com/embed/IODxDxX7oi4">
+    </iframe>
+
+    <button onclick="completeWorkout()">COMPLETE</button>
+    <button onclick="start()">BACK</button>
+  </div>
+  `;
+}
+
+function completeWorkout(){
+  state.xp += 20;
+  state.coins += 5;
+
+  document.getElementById("app").innerHTML = `
+  <h2>+20 XP</h2>
+  <h3>Total XP: ${state.xp}</h3>
+
+  <button onclick="start()">CONTINUE</button>
+  `;
+}
+
+// Service Worker
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js");
+}
+
+</script>
+
+</body>
+</html>
